@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Oudeon admin guide</title>
+<meta name="claude:search" content="Picture-by-picture guide to running the Oudeon perfume shop in Shopify admin. Daily, weekly and monthly checklists, a search box and about 40 tasks: orders, WhatsApp orders, couriers, returns, refunds, courier money, stock, perfumes, prices, customer messages in Bangla and English, home page photos and delivery charges. Each task opens as a panel over the list, with a Back button, and links to the exact admin page.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{--bg:#f4f5f4;--card:#fff;--ink:#1c211f;--soft:#59625e;--line:#d9dedb;--go:#17614a;--go-ink:#fff;--ring:#d6246e;--warn:#fdeef4;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#141716;--card:#1e2321;--ink:#ecefed;--soft:#a6b0ab;--line:#353c39;--go:#7fd3b3;--go-ink:#0d2a20;--ring:#ff6fa6;--warn:#38202b;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#141716;--card:#1e2321;--ink:#ecefed;--soft:#a6b0ab;--line:#353c39;--go:#7fd3b3;--go-ink:#0d2a20;--ring:#ff6fa6;--warn:#38202b;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1000px;margin:0 auto;padding:32px 16px 80px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.15;margin:0 0 12px;text-wrap:balance}
+h2{font-size:22px;margin:44px 0 12px}
+p{margin:0 0 12px;max-width:65ch}
+a{color:var(--go)}
+:focus-visible{outline:3px solid var(--ring);outline-offset:2px}
+.key{display:inline-block;border:3px solid var(--ring);border-radius:8px;padding:0 8px;font-weight:600}
+.warn{background:var(--warn);border-radius:12px;padding:16px;margin:20px 0}
+.warn p:last-child{margin:0}
+.warn .pics{display:flex;align-items:flex-start;flex-wrap:wrap;gap:12px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:10px;background:var(--go);color:var(--go-ink);font-weight:600;text-decoration:none}
+.btn.small{background:none;color:var(--go);border:1.5px solid var(--go);padding:6px 14px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px}
+.ticks{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.ticks li{display:flex;align-items:center;gap:4px;padding:0 12px}
+.ticks li+li{border-top:1px solid var(--line)}
+.ticks label{display:flex;align-items:center;gap:12px;min-height:48px;flex:1;padding:6px 0;cursor:pointer}
+.ticks input{width:22px;height:22px;flex:none;accent-color:var(--go)}
+.ticks input:checked+span{color:var(--soft);text-decoration:line-through}
+details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:0 0 10px;scroll-margin-top:12px}
+summary{display:flex;align-items:center;gap:12px;min-height:60px;padding:10px 16px;cursor:pointer;font-size:18px;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary span{flex:1}
+summary small{font-size:14px;font-weight:400;color:var(--soft);white-space:nowrap}
+summary::after{content:"";width:9px;height:9px;border:solid var(--soft);border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 4px 0}
+details[open] summary::after{transform:rotate(225deg);margin-top:4px}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps>li{counter-increment:s;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:20px 0;border-top:1px solid var(--line)}
+.steps>li::before{content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--ink);color:var(--card);display:grid;place-items:center;font-weight:700}
+.steps .say{padding-top:5px}
+.steps .say p{margin-bottom:8px}
+.shot{display:block;grid-column:1/-1;justify-self:start;max-width:100%}
+.shot img,.pics img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+@media (min-width:800px){.steps>li{grid-template-columns:36px 270px minmax(0,1fr);gap:16px}.shot{grid-column:3}}
+.letter{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#d6246e;color:#fff;font-size:13px;font-weight:700}
+.table{overflow-x:auto;margin-top:16px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+caption{text-align:left;font-weight:600;font-size:16px;padding-bottom:6px}
+th,td{text-align:left;padding:8px 12px 8px 0;border-top:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:600}
+.note{color:var(--soft);margin:12px 0 0}
+.when{color:var(--soft)}
+.first-time{background:var(--warn);border-radius:10px;padding:10px 14px}
+.watch{background:var(--warn);border-radius:12px;padding:14px 16px 14px;margin-top:16px}
+.watch h3{font-size:16px;margin:0 0 6px}
+.watch ul{margin:0;padding-left:20px;max-width:65ch}
+.watch li+li{margin-top:6px}
+.find{display:block;margin:20px 0}
+.find span{display:block;font-weight:600;margin-bottom:6px}
+.find input{width:100%;min-height:48px;font:inherit;padding:8px 14px;border:1.5px solid var(--soft);border-radius:10px;background:var(--card);color:var(--ink)}
+.facts{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 16px;margin:0}
+.facts div{display:grid;grid-template-columns:minmax(0,1fr);gap:0 16px;padding:10px 0}
+.facts div+div{border-top:1px solid var(--line)}
+.facts dt{font-weight:600}.facts dd{margin:0}
+.facts .blank{color:var(--soft)}
+@media (min-width:700px){.facts div{grid-template-columns:260px minmax(0,1fr)}}
+.msg{border-top:1px solid var(--line);padding:14px 0}
+.msg h3{font-size:16px;margin:0 0 6px}
+.msg div{display:flex;gap:12px;align-items:flex-start;justify-content:space-between;margin-top:6px}
+.msg p{margin:0;padding-top:8px;overflow-wrap:anywhere}
+.msg button{flex:none;min-width:84px;min-height:44px;font:inherit;font-weight:600;color:var(--go);background:none;border:1.5px solid var(--go);border-radius:10px;cursor:pointer}
+.plain summary{font-size:17px}.plain .ticks{border:0;border-top:1px solid var(--line);border-radius:0}
+[hidden]{display:none!important}
+.row{display:flex;align-items:center;gap:12px;flex:1;min-height:52px;padding:8px 4px;color:var(--ink);text-decoration:none}
+.row span{flex:1}
+.row::after{content:"";flex:none;width:9px;height:9px;border:solid var(--go);border-width:2px 2px 0 0;transform:rotate(45deg);margin:0 6px}
+.row:hover span{text-decoration:underline}
+.ticks li>label{flex:none;justify-content:center;width:44px;min-height:52px;padding:0}
+.ticks li>.row+*{flex:none}
+.ticks li>.text{flex:1;padding:12px 4px}
+.ticks li:has(input:checked) :is(.row,.text){color:var(--soft);text-decoration:line-through}
+.rows{list-style:none;margin:0;padding:0;overflow:hidden}
+.rows li{display:flex;padding:0 12px;border-top:1px solid var(--line)}
+#results{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:24px}
+#results li:first-child{border:0}
+.here{background:var(--warn);box-shadow:inset 4px 0 var(--ring)}
+body:has(dialog[open]){overflow:hidden}
+dialog{width:min(1040px,100vw - 48px);max-width:none;height:calc(100dvh - 48px);max-height:none;margin:auto;padding:0;border:0;border-radius:16px;background:var(--card);color:var(--ink);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgb(0 0 0/.55)}
+dialog header{flex:none;max-height:45dvh;overflow-y:auto;padding:10px 16px;border-bottom:1px solid var(--line)}
+dialog header h2{font-size:20px;line-height:1.3;margin:8px 0 2px}
+.nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between}
+.nav button,.end button,.again button,.plainbtn{font:inherit;font-weight:600;min-height:44px;padding:6px 14px;border-radius:10px;border:1.5px solid var(--go);background:none;color:var(--go);cursor:pointer;text-align:left}
+.nav button{line-height:1.25}
+#back{flex:0 1 auto;min-width:0;max-width:calc(100% - 150px)}#back:has(+[hidden]){max-width:100%}
+.end .main{background:var(--go);color:var(--go-ink)}
+#jobbody{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px}
+#jobbody>.when:first-child{margin-top:0}
+dialog footer{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:4px 14px;padding:10px 16px;border-top:1px solid var(--line)}
+dialog footer span{color:var(--soft);font-size:14px}
+.again{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:12px}
+.again p{margin:0}
+.end{display:flex;flex-wrap:wrap;gap:10px;border-top:1px solid var(--line);margin-top:20px;padding-top:20px}
+.steps>li.here{margin:0 -16px;padding-left:16px;padding-right:16px}
+.steps>li{position:relative}
+.steps .say .mark{position:absolute;top:1px;margin:0;font-size:13px;line-height:18px;font-weight:700;color:var(--ring)}
+#jobname,#jobbody{outline:0}
+.steps>li:has(.done input:checked)::before{content:"\2713";background:var(--go);color:var(--go-ink)}
+.done{grid-column:1/-1;justify-self:start;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:6px 14px 6px 10px;border:1px solid var(--line);border-radius:10px;font-weight:600;cursor:pointer}
+.done input{width:22px;height:22px;accent-color:var(--go)}
+button.shot{border:0;padding:0;background:none;cursor:zoom-in}
+.big>.shot{grid-column:1/-1!important;overflow-x:auto;cursor:zoom-out}
+.big>.shot img{max-width:none}
+.more{grid-column:1/-1;min-width:0}
+.more .facts{background:var(--bg)}
+.more .msg:first-child{border:0;padding-top:0}
+.more .table{margin:0}
+.steps>li:not(:has(.shot)) .say{grid-column:2/-1}
+@media (min-width:800px){.steps .done,.steps .more{grid-column:2/-1}}
+@media (max-width:700px){dialog{width:100vw;height:100dvh;border-radius:0}dialog header h2{font-size:18px}.steps>li{gap:10px}}
+.steps>li:focus{outline:0}
+.steps .say a{padding-block:10px}
+.shot.small::after{content:"Click to make it bigger";display:block;text-align:left;font:14px/1.6 system-ui,sans-serif;color:var(--soft)}
+.big>.shot.small::after,.big>.shot::after{content:"Move sideways to see all of it. Click to make it small.";position:sticky;left:0;display:block;width:min(100%,360px);text-align:left;font:14px/1.6 system-ui,sans-serif;color:var(--soft)}
+.ask{list-style:none;margin:0;padding:0}
+.ask li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 16px;padding:10px 0;border-top:1px solid var(--line)}
+.ask li:first-child{border:0}
+.ask span{flex:1 1 240px}
+#back span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+</style>
+</head>
+<body>
+<main>
+<h1>Run the Oudeon shop, step by step</h1>
+<p>Start with the list for today. Click a line to see its steps. The <span class="key">pink box</span> in a picture shows where to click or type.</p>
+<p>Log in to Shopify first. The green button in each job opens the right page there, in a new tab.</p>
+
+<label class="find"><span>What do you need to do?</span><input id="find" type="search" placeholder="Try: refund, courier, stock, price" autocomplete="off"></label>
+<p id="none" hidden>Nothing found. Try one short word, like “order” or “refund”. All jobs are in the list below.</p>
+<ul class="rows" id="results" hidden></ul>
+<button type="button" class="plainbtn" id="full" hidden>Show the full list</button>
+
+<div id="lists">
+<h2>Every day</h2>
+<ul class="ticks" data-list="daily"></ul>
+<p class="note">Tick a line when it is finished. The ticks clear by themselves the next day. They are saved on this device only.</p>
+<details class="plain" style="margin-top:16px"><summary><span>Every week</span></summary><ul class="ticks" data-list="weekly"></ul></details>
+<details class="plain"><summary><span>Every month</span></summary><ul class="ticks" data-list="monthly"></ul></details>
+<details class="plain"><summary><span>Only once, before you start</span></summary><ul class="ticks" data-list="first"></ul></details>
+
+<h2>All jobs</h2>
+<div id="groups"></div>
+
+<h2>Three rules</h2>
+<div class="warn">
+<p><strong>Every change needs Save.</strong> Customers see it as soon as you save.</p>
+<p><strong>Each bottle leaves the stock once and comes back once.</strong> Do not correct the same bottle in two places. <strong>Restock</strong> means: put this bottle back into the stock number.</p>
+<p><strong>Never click the red “Remove section”.</strong> If you do, click Undo and do not click Save.</p>
+<div class="pics" id="warnpics"></div>
+</div>
+</div>
+</main>
+
+<dialog id="job" aria-labelledby="jobname">
+<header><div class="nav"><button type="button" id="back"><span></span></button><button type="button" id="home">Go to the list</button></div><h2 id="jobname" tabindex="-1"></h2></header>
+<div id="jobbody" tabindex="-1"></div>
+<footer id="jobfoot"></footer>
+</dialog>
+
+<script>
+{
+const SIZE={"products-list": [700, 260], "duplicate": [452, 240], "product-top": [790, 430], "product-tags": [370, 240], "product-status": [370, 190], "price": [800, 420], "stock-in-product": [500, 170], "details": [775, 580], "note-list": [612, 220], "note-form": [790, 180], "inventory": [1060, 330], "collection-list": [670, 250], "collection-add": [540, 180], "orders": [950, 110], "order-customer": [320, 330], "order-fulfil": [790, 180], "order-paid": [510, 240], "order-cancel": [472, 240], "announcement": [620, 360], "hero": [620, 480], "category": [620, 480], "video": [620, 660], "follow": [620, 240], "save": [322, 56], "phone-view": [322, 56], "undo": [322, 56], "hide": [302, 120], "remove": [302, 100], "menus": [630, 270], "menu-items": [810, 250], "pages": [780, 212], "policies": [810, 410], "delivery": [440, 340], "phone-required": [810, 275], "discount": [800, 540], "reviews": [840, 210], "order-views": [880, 210], "order-unpaid": [880, 210], "order-search": [880, 160], "order-read": [790, 515], "order-tags": [320, 90], "timeline": [790, 195], "address-menu": [320, 155], "contact-menu": [320, 170], "edit-fee": [620, 217], "cancel-window": [620, 417], "draft-product": [500, 115], "draft-pick": [620, 506], "draft-customer": [320, 150], "draft-fee": [620, 268], "draft-later": [790, 325], "draft-paid": [790, 265], "stock-set": [610, 230], "stock-adjust": [620, 160], "stock-hand": [590, 234], "stock-filter": [570, 385], "order-waive": [510, 240], "archive": [422, 370], "dup-window": [620, 491], "sort": [470, 360], "dates": [870, 170], "reports": [870, 250], "edit-items": [790, 145], "edit-ship": [380, 120], "edit-update": [320, 115]};
+const A='https://admin.shopify.com/store/n7idee-ng';
+const HOME='template--24155185807546__';
+const ed=(section,block)=>`/themes/current/editor?section=${section}`+(block?`&block=${section}__${block}`:'');
+const AMBER='/products/10411772903610';
+const TOPBAR='sections--24155179942074__header_announcements_WbCTVz';
+const PRODUCT_PAGE='/themes/current/editor?template=product';
+const to=(id,text,step)=>`<a href="#${id}"${step?` data-step="${step}"`:''}>${text}</a>`;
+const S=(say,pic,alt,more)=>({say,pic,alt,...more});
+
+const save=S('Click <b>Save</b> at the top right.','save','The Save button at the top right');
+const tag=t=>`Next to <b>Tags</b>, click the pen and add the tag <b>${t}</b>.`;
+const closeReturn=S('If the box still says “Return in progress”, click its three dots, then <b>Close return</b>.');
+
+const facts=[
+ ['Delivery charge','৳70 inside Dhaka City, ৳130 outside Dhaka. Free from ৳1000.'],
+ ['How customers can pay','Cash on delivery, bKash or Nagad (Send Money), or bank deposit.'],
+ ['Shop phone, WhatsApp and email','01867315810, oudeon.perfumes@gmail.com'],
+ ['Opening hours on the website','Saturday to Thursday, 10:00 AM to 9:00 PM'],
+ ['When to cancel an order nobody answers','Call three times at different times and send one WhatsApp message. Still no answer after 2 days: cancel. Never cancel a paid order this way.'],
+ ['When to ask for an advance','Ask for the delivery charge first if the customer refused a parcel before, or if it is a very large first order. If the shop will keep it after a refusal, say so before they pay.'],
+ ['Who says yes to refunds, free bottles and discounts','The owner, on WhatsApp, every time.'],
+ ['Who sends refund money','The owner. You check the number by phone and write down the transaction ID.'],
+ ['Return rule: broken, leaking or wrong bottle','The customer must tell us within 48 hours of delivery, with the order number and a photo or video. They get a free new bottle or a full refund.'],
+ ['Return rule: customer changed their mind','Only unopened, sealed bottles, within 7 days of delivery. The customer pays the return delivery. No return of opened bottles, decants, samples or discovery sets.'],
+ ['How fast a refund must be paid','Within 5 to 7 business days after it is approved.'],
+ ['Low stock number','5 bottles of each size'],
+ ['Order tags. Use only these','confirmed, no-answer, advance-paid, returned, problem, refund-due, whatsapp, messenger, phone'],
+ ['Courier: web page, pick-up time and helpline',''],
+ ['bKash, Nagad and bank account numbers',''],
+ ['Owner’s phone',''],
+ ['Backup person, name and phone',''],
+ ['Money sheet, and folder for bills and packing videos','']];
+
+const lists={
+daily:[
+ ['new','Call every new customer and confirm the order','order'],
+ ['again','Try again the customers who did not answer','no-answer'],
+ ['drafts','Finish any WhatsApp or phone order that is still a draft','chat-order'],
+ ['problems','Do the next step for orders with the tag problem or refund-due','complaint'],
+ ['pack','Pack the confirmed orders','pack'],
+ ['send','Book the courier and add the tracking numbers','send'],
+ ['track','Check the parcels on the way','track'],
+ ['back','Close the parcels that came back','returned'],
+ ['messages','Answer WhatsApp, Messenger, Instagram and email','messages'],
+ ['money','Write down today’s money in and out','money']],
+weekly:[
+ ['courier','Match the courier’s money and mark orders as paid','courier-money'],
+ ['sheet','Compare bKash, Nagad and bank with the money sheet','money'],
+ ['low','See what is running low, and check boxes and bubble wrap','low-stock'],
+ ['reviews','Read and answer new reviews','reviews'],
+ ['front','Look at the perfumes in Trending and Kits. Move sold-out ones down','trending'],
+ ['offers','Check that old discount codes and sale prices are off','discount'],
+ ['phone','Try the shop on a phone: home page, a perfume, cart, checkout. Do not place the order',''],
+ ['report','Send the owner a short report','sales']],
+monthly:[
+ ['count','Count all bottles and correct Shopify','count'],
+ ['expiry','Check expiry dates on the shelf. Put the nearest date in front and tell the owner about it. Never send an expired bottle',''],
+ ['links','Tap every menu link and every category. An empty page means a wrong tag','add'],
+ ['bills','Check the money sheet and the photos of the bills','money'],
+ ['talk','Talk with the owner about best sellers, returns and what to buy','sales'],
+ ['holiday','Look two weeks ahead. Is a holiday coming?','holiday']],
+first:[
+ ['facts','Read the shop facts. Ask the owner about every empty line','facts'],
+ ['price','Check every price','price'],
+ ['stock','Count the bottles and enter the real stock','count'],
+ ['details','Check the text and notes of every perfume. Some lasting hours are only estimates','details'],
+ ['video','Replace the 7 sample videos, or hide them','video'],
+ ['category','Check the home page photos','hero'],
+ ['social','Fill in the social media links. Most of them may still be empty','social'],
+ ['reviews','Hide the test reviews','reviews'],
+ ['policies','Read the return and shipping policies','policies']]};
+
+const tags={caption:'Which tag puts a perfume where',rows:[
+  ['men','Men'],['women','Women'],['unisex','Unisex, Men and Women'],
+  ['bestseller','Bestsellers, and the Bestsellers tab on the home page'],
+  ['eau-de-parfum','Eau de Parfum'],['attar','Attars'],['gift-set','Gifts & Discovery Sets'],
+  ['oud','The Oud Collection, and the Woody family'],['citrus','Fresh & Citrus'],['floral','Floral'],
+  ['amber','Amber & Oriental'],['gourmand','Gourmand'],['musk','Aquatic & Musk']]};
+
+const groups=[
+['New orders',[
+ {id:'order',words:'new order confirm call notun',name:'Check and confirm a new order',when:'Morning and evening, for every new order.',url:'/orders',open:'Open Orders',steps:[
+  S('Click [A], then [B] <b>Unfulfilled</b>. These orders are not sent yet. Click an order to open it.','order-views','List of order views with Unfulfilled marked'),
+  S('Read [A] the status, [B] the perfume, size and quantity, and [C] the total.','order-read','An open order with status, item and total marked'),
+  S('Call the customer. Read back the perfume, the size and the total. Ask for the full address and a landmark. No phone number? Use the email above the address.','order-customer','Customer and address box',{ask:[['They pay by bKash, Nagad or bank? Check it before you pack.','advance','Check the payment'],['Nobody answers?','no-answer','The customer does not answer'],['Something must change?','edit-order','Change the order']]}),
+  S('They said yes? '+tag('confirmed'),'order-tags','Tags box on an order'),
+  S('Under Timeline, write in [A] what the customer said. Click [B] <b>Post</b>. Only staff can read this.','timeline','Timeline comment box and Post button'),
+  S('Now '+to('pack','pack the perfume')+'.')],
+  watch:['“Payment pending” is normal for cash on delivery. It is not an error.','Do not write private remarks in the Notes box. A customer may see it. Use Timeline.','If Shopify shows a fraud warning, do not pack. Call first.']},
+ {id:'no-answer',words:'fake duplicate double unreachable phone dhore na not answering no answer call',name:'The customer does not answer, or the order looks fake',when:'Nobody answers, the number is wrong, or the same person has two orders.',url:'/orders',open:'Open Orders',steps:[
+  S('Search for the customer’s name or email. See if the same person has another order.<br><br>To see all orders like this, type <b>tag:no-answer</b> in the search box.','order-search','Search box on the Orders page'),
+  S('Call again at another time. Send this message by WhatsApp or SMS too.','','',{texts:[1]}),
+  S(tag('no-answer')+' Write the time of each call in Timeline.','order-tags','Tags box on an order'),
+  S('<b>They answer:</b> remove the tag, add <b>confirmed</b>, and '+to('pack','pack it')+'.'),
+  S('<b>They do not answer, not paid:</b> follow the shop’s rule here. Then '+to('cancel','cancel the order')+'.','','',{facts:['When to cancel an order nobody answers']}),
+  S('<b>They do not answer, already paid:</b> do not cancel. Tell the owner the same day.'),
+  S('<b>Two orders from one person:</b> ask which one they want. Cancel the other one.')],
+  watch:['Do not send a cash on delivery parcel that is not confirmed. The shop may pay the courier even if the customer refuses it.','Cancel a double order. Do not delete it.','Cancel orders one at a time.']},
+ {id:'chat-order',trial:1,words:'whatsapp messenger instagram facebook phone call draft manual order',name:'Make an order from WhatsApp, Messenger or a phone call',when:'A customer wants to buy but does not use the website. It is often easier to send them the product link.',url:'/draft_orders/new',open:'Open a new order',steps:[
+  S('Ask for the perfume, size, quantity, full name, phone and full address.<br><br>Did they pay something already? Ask for the transaction ID.','','',{ask:[['They paid all or a part? Find the money in the shop’s own account first.','advance','Check the payment']]}),
+  S('Click <b>Product</b>.','draft-product','New order page with the Product button marked'),
+  S('Tick [A] the size, then click [B] <b>Add</b>. More than one bottle? Change the number next to the perfume.','draft-pick','Product list with a size and the Add button marked'),
+  S('Search for the customer in [A]. A new customer? Click [B] <b>Create a new customer</b> and type the name, phone and address.','draft-customer','Customer box with Create a new customer marked'),
+  S('In the Payment box, click <b>Add shipping or delivery</b> and choose the right charge.<br><br>If it is not in the list, type [A] a name and [B] the price, then click [C] <b>Done</b>.<br><br>৳1000 or more: free. Less: ৳70 inside Dhaka, ৳130 outside.','draft-fee','Delivery window with name and price'),
+  S('Add two tags: <b>confirmed</b>, and where the order came from: <b>whatsapp</b>, <b>messenger</b> or <b>phone</b>. Did they pay only an advance? Add <b>advance-paid</b> too.<br><br>Read the total to the customer.','order-tags','Tags box'),
+  S('<b>Cash on delivery, or only an advance is paid:</b> turn on [A] <b>Payment due later</b>. In [B] choose <b>Due on fulfillment</b>. Then click [C] <b>Create order</b>.','draft-later','Payment box with Payment due later turned on'),
+  S('<b>Only if everything is paid:</b> leave “Payment due later” off and click <b>Mark as paid</b>. Do not do this for an advance.','draft-paid','Payment box with Mark as paid marked'),
+  S('Open Orders and check that the new order is there. Did the customer pay something? Write the amount and the transaction ID in Timeline and in the money sheet. Send the customer the order number. Now '+to('pack','pack the perfume')+'.','','',{url:'/orders',open:'Open Orders'})],
+  more:[['Orders you have not finished','/draft_orders']],
+  watch:['If you only click Save, it stays a draft. It is not an order yet, and the bottle can still be sold to someone else.','Do not mark a cash on delivery order as paid. You do not have the money yet.','After you send it, Shopify may show Due or Overdue. That is normal for cash on delivery until the courier pays.']},
+ {id:'advance',words:'bkash nagad bank transaction id trxid advance payment taka agrim',name:'Check a bKash, Nagad or bank payment',when:'A customer says they have already paid.',url:'/orders',open:'Open Orders',steps:[
+  S('Ask for the transaction ID.'),
+  S('Look in the shop’s own bKash, Nagad or bank account. Find the same amount and the same ID.','','',{facts:['bKash, Nagad and bank account numbers']}),
+  S('Open the order. Write the amount, the method and the ID in [A]. Click [B] <b>Post</b>. Write it in the '+to('money','money sheet')+' too.','timeline','Timeline comment box'),
+  S('<b>Paid in full:</b> click [A] <b>Collect payment</b>, then [B] <b>Mark as paid</b>. The courier collects ৳0.','order-paid','Collect payment menu with Mark as paid'),
+  S('<b>Paid only a part:</b> do not mark as paid. Add the tag <b>advance-paid</b>. The courier collects only the rest.','order-tags','Tags box on an order')],
+  watch:['Do not trust a screenshot or an SMS. Look in the shop’s own account.','Never give anyone a PIN or a code.','Shopify may send the customer an order confirmation email when you click Mark as paid. It is not a new order.']},
+ {id:'edit-order',tip:'Do only the steps you need: address, phone, or perfume.',trial:1,words:'change address phone size quantity wrong bhul thikana',name:'Change the address, phone, size or perfume in an order',when:'The customer wants a change before the parcel is sent.',url:'/orders',open:'Open Orders',steps:[
+  S('<b>Address:</b> open the order. Click [A], then [B] <b>Edit shipping address</b>. Correct it and save.','address-menu','Address menu with Edit shipping address'),
+  S('<b>Phone or email:</b> click [A], then [B] <b>Edit contact details</b>. Correct it and save.','contact-menu','Customer menu with Edit contact details'),
+  S('<b>Size or perfume:</b> open the order and click <b>Edit</b> at the top right. This page opens. Add the new one with [A] <b>Product</b>. Remove the old one with [C]. Change the number of bottles in [B].','edit-items','Edit order page with Product, quantity and remove marked'),
+  S('If Shopify shows a <b>Restock</b> box: keep it ticked if the old bottle is good and on your shelf. Untick it if the bottle is broken or missing.'),
+  S('<b>Delivery charge:</b> check it yourself after every change. If it is wrong, click [D] <b>Edit shipping fees</b>.','edit-ship','Edit shipping fees link on the Edit order page'),
+  S('In this window, remove the old one with [A], add the right one with [B], and click [C] <b>Done</b>. Delivery is free now? Only remove the old one.','edit-fee','Edit shipping fees window'),
+  S('Check the new total and click [E] <b>Update order</b>. Tell the customer the new total.','edit-update','Update order button'),
+  S('<b>Not paid yet:</b> the courier collects the new total, minus any advance.<br><b>Paid, now more expensive:</b> the courier collects only the difference.<br><b>Paid, now cheaper:</b> '+to('refund','send the difference back')+'.')],
+  watch:['Shopify does not work out ৳70, ৳130 or free delivery again after a change.','If the order used a discount code, check the total yourself.','If the courier is already booked, change it with the courier too.','After the parcel is sent, you cannot take an item out. Use a return.']},
+ {id:'cancel',words:'cancel cancle batil out of stock no bottle',name:'Cancel an order that is not sent yet',when:'The customer cancels, a customer who has not paid does not answer, or there is no bottle. If a bottle is missing, call first and offer another size or perfume.',url:'/orders',open:'Open Orders',steps:[
+  S('Open the order. Click [A] the three dots, then [B] <b>Cancel order</b>.','order-cancel','Order menu with Cancel order'),
+  S('Choose [A] the reason.<br><br>[B] Keep <b>Restock inventory</b> ticked if the bottle is good and with you. Untick it if there is no good bottle.<br><br>[C] Untick this if you do not want an email to go to the customer.','cancel-window','Cancel order window'),
+  S('<b>Was it paid?</b> Shopify also shows a refund choice. Choose <b>Later</b>. After cancelling, '+to('refund','send the money back')+'.'),
+  S('Click [D] <b>Cancel order</b> in the window.')],
+  watch:['If the courier already has the parcel, do not use this. Stop it with the courier, then follow '+to('returned','A parcel comes back')+'.','Paid, but the customer does not answer? Do not cancel. Tell the owner the same day.','Cancelling in Shopify does not stop the courier.','After you cancel, you cannot mark that order as paid any more. If the customer still wants it, make a new order.','If you unticked Restock, do not take the bottle out again in Inventory.']}]],
+
+['Packing and courier',[
+ {id:'pack',words:'pack box bubble wrap video',name:'Pack a perfume',when:'The order has the tag confirmed.',url:'/orders',open:'Open Orders',steps:[
+  S('On the Orders page, search for <b>tag:confirmed</b>. Pack only the orders that still say Unfulfilled.','order-search','Search box on the Orders page'),
+  S('Open the order. Match [B] the perfume, size and quantity with the bottle.','order-read','An open order with the item marked'),
+  S('Check that the bottle is full, clean and not leaking. Tape the cap.'),
+  S('Wrap each bottle in bubble wrap. Use a strong box and fill the empty space, so nothing moves.'),
+  S('Write the order number on the box. Take one short video: the bottle, the order number, and you closing the box. Save it in the shop folder.','','',{facts:['Money sheet, and folder for bills and packing videos']}),
+  S('Tape the box and add a Fragile sticker.'),
+  S('Now '+to('send','book the courier and mark the order as sent')+'.')],
+  watch:['A refused parcel travels both ways, so good packing matters twice.','Keep the video until the order is finished. A courier may ask for it.']},
+ {id:'send',words:'courier tracking fulfilled fulfil ship dispatch pathao steadfast redx pathano',name:'Book the courier and mark the order as sent',when:'The parcel is packed.',url:'/orders',open:'Open Orders',steps:[
+  S('Open the courier’s page and make a new parcel. Copy the name, phone and address from the order. Type the order number too.','','',{facts:['Courier: web page, pick-up time and helpline']}),
+  S('Type the <b>cash to collect</b>: only what the customer still has to pay. Fully paid: type 0. Read it again before you save.<br><br>Does the order have the tag <b>advance-paid</b>? The amount is in Timeline. Take it away from the total, because Shopify still shows the full total.'),
+  S('Put the courier’s label on the box and give it to the courier.'),
+  S('Now open the order in Shopify and click <b>Mark as fulfilled</b>.','order-fulfil','Mark as fulfilled button on an order'),
+  S('Paste the parcel number from the courier’s page in <b>Tracking number</b>. For Shipping carrier choose <b>Other</b> and paste the tracking link. Turn on <b>Notify customer</b> if you see it. Then click <b>Mark as fulfilled</b>.'),
+  S('No email on the order? Send this message by WhatsApp or SMS.','','',{texts:[2]})],
+  watch:['“Fulfilled” means sent. It does not mean delivered or paid.','Do not click it before the courier has the parcel.','Forgot the number? Open the order and click <b>Add tracking</b> in the Fulfilled box.']},
+ {id:'track',words:'courier late delivery on hold delivered kothay',name:'Check parcels on the way',when:'Every day.',url:'/orders',open:'Open Orders',steps:[
+  S('Open the courier’s page. Look for parcels that are late, on hold or not reached. Look also for return or cancel requests that wait for your answer.'),
+  S('Call that customer the same day. Agree on a time or a better address.'),
+  S('Tell the courier: try again, change the address, or return it.'),
+  S('Write what happened in [A]. Click [B] <b>Post</b>.','timeline','Timeline comment box'),
+  S('<b>Delivered:</b> open the order and click <b>Mark as delivered</b> in the Fulfilled box.'),
+  S('<b>Lost, or stuck for days:</b> follow '+to('lost','A parcel is lost')+'.')],
+  watch:['Answer the courier fast. Some try only a few times and then send the parcel back. Others wait until you answer.','Delivered is not paid. The courier still has the cash.']},
+ {id:'returned',trial:1,words:'refused return ferot parcel nilo na rto waive cod',name:'A parcel comes back because the customer did not take it',when:'The courier brings back a parcel that the customer did not take.',url:'/orders',open:'Open Orders',steps:[
+  S('Open the box in front of the courier’s person. Check the bottle and take a photo.<br><br><b>Broken?</b> Do not accept it. Tell the courier and the owner at once. Then do the steps below too, but do <b>not</b> tick Restock.'),
+  S('Open the order and add the tag <b>returned</b>.','order-tags','Tags box on an order'),
+  S('Click <b>Return</b>. Type the quantity, choose a reason and choose <b>No shipping required</b>. Click <b>Create return</b>.'),
+  S('Click <b>Process return</b>. Before you confirm, look at <b>Restock</b>: tick it only if the bottle is with you and can be sold again. Then confirm.'),
+  S('<b>Paid nothing:</b> click [A] <b>Collect payment</b>, then [B] <b>Waive balance</b>. This means the customer does not owe it any more. Write: customer refused parcel.<br><br><b>Paid an advance (tag advance-paid):</b> ask the owner if the shop keeps it or sends it back. Write the answer and any transaction ID in Timeline. Then click <b>Waive balance</b> in the same way.<br><br><b>Paid everything:</b> ask the owner. Money goes back? '+to('refund','Send money back')+'.','order-waive','Collect payment menu with Waive balance marked'),
+  closeReturn,
+  S('Write the courier’s return charge in the '+to('money','money sheet')+'.'),
+  S('Open Inventory and check that the stock number is right.','','',{url:'/products/inventory',open:'Open Inventory'})],
+  watch:['Do not mark as paid for money you did not get.','After Waive balance Shopify usually shows Paid. That is normal. The tag returned shows that no money came.','Put the stock back only once: here, not again in Inventory. Never while the courier still has the bottle.']},
+ {id:'lost',trial:1,words:'lost missing parcel hariye courier compensation',name:'A parcel is lost',when:'The courier cannot find the parcel.',url:'/orders',open:'Open Orders',steps:[
+  S('Ask the courier to confirm in writing that it is lost. Tell the owner. Add the tag <b>problem</b>.','order-tags','Tags box on an order'),
+  S('Call the customer. Offer a new parcel, or the money back if they already paid.'),
+  S('<b>Not paid, wants a new parcel:</b> '+to('chat-order','make a new order')+'. Then do the next step for the old order.'),
+  S('<b>Not paid, close the old order:</b> click <b>Return</b>, then <b>Process return</b> with Restock <b>not</b> ticked. Then click [A] <b>Collect payment</b> and [B] <b>Waive balance</b>. Write: lost by courier.','order-waive','Collect payment menu with Waive balance marked'),
+  S('<b>Paid, wants a new parcel:</b> follow '+to('replace','Send a new bottle')+', the way for a broken bottle.'),
+  S('<b>Paid, wants the money back:</b> follow '+to('refund','Send money back')+'.'),
+  closeReturn,
+  S('When the courier pays for the loss, write it in the '+to('money','money sheet')+'. Remove the tag <b>problem</b> when the customer has the bottle or the money.')],
+  watch:['Do not put the bottle back in stock. It is gone.','Do not mark the order as paid with the courier’s compensation. Write it only in the money sheet.']}]],
+
+['Problems after delivery',[
+ {id:'complaint',words:'complaint broken leaking wrong missing customer photo fake allergy skin bhanga obhijog',name:'The customer has a complaint',when:'A bottle is broken, leaking, wrong or missing, or the customer is unhappy.',url:'/orders',open:'Open Orders',steps:[
+  S('Say sorry the same day. Ask for the order number and photos or a video. You can send this message.','','',{texts:[5]}),
+  S('Find the order. Add the tag <b>problem</b>.<br><br>To see all open problems, search on the Orders page for <b>tag:problem</b> or <b>tag:refund-due</b>.','order-tags','Tags box on an order'),
+  S('Write the date and the problem in [A]. Click [B] <b>Post</b>. Compare with your packing video and the courier’s status.','timeline','Timeline comment box'),
+  S('Check the shop’s rules here. Then ask the owner to say yes to a refund or a free bottle.','','',{facts:['Return rule: broken, leaking or wrong bottle','Return rule: customer changed their mind','Who says yes to refunds, free bottles and discounts']}),
+  S('Now choose one of these.','','',{ask:[['Broken, leaking, or you sent the wrong bottle','replace','Send a new bottle'],['The customer wants to give it back or have another one','return','Take back or exchange'],['Only money back, no bottle comes back','refund','Send money back']]}),
+  S('The courier broke or lost it? Tell the courier the same day, with the photos.'),
+  S('Tell the customer the answer within 72 hours. When it is finished, remove the tag <b>problem</b>.')],
+  watch:['Do not promise money before it is approved.','Do not put a broken or opened bottle back in stock.','Skin problem: ask the customer to stop using it and see a doctor. Do not give medical advice. Tell the owner the same day.','The customer says it is fake: do not argue. Ask for photos and tell the owner the same day.']},
+ {id:'replace',trial:1,words:'replacement free bottle broken wrong bottle sent bodle',name:'Send a new bottle',when:'A bottle was broken or leaking and will not come back, or you sent the wrong bottle.',url:'/orders',open:'Open Orders',steps:[
+  S('Get approval. Keep the customer’s photo.'),
+  S('Open the order and click <b>Return</b>. Type the quantity and choose the reason.'),
+  S('Under <b>Exchange items</b>, click <b>Products</b>. Add the bottle the customer should get.'),
+  S('Choose <b>No shipping required</b> and click <b>Create return</b>.'),
+  S('Click <b>Process return</b>. Before you confirm, look at <b>Restock</b>.<br><br><b>Broken or leaking bottle:</b> do <b>not</b> tick it.<br><b>You sent the wrong bottle:</b> tick it for the bottle in the order. That bottle never left your shelf.<br><br>Then confirm.'),
+  S('The new bottle now shows under Unfulfilled. If it says On hold, click <b>Release hold</b>.'),
+  S(to('pack','Pack')+' and '+to('send','send')+' it like a normal order. Type <b>0</b> as cash to collect, even if the order still says Payment pending. The customer already paid for the first parcel.<br><br><b>You sent the wrong bottle?</b> Ask the courier to take it back when they bring the new one. Tell the customer to keep it closed.'),
+  closeReturn,
+  S('<b>Only if you sent the wrong bottle:</b> it came back sealed? Change nothing in stock. It is opened, or does not come back? '+to('stock-fix','Take one bottle of that perfume and size out')+'.')],
+  watch:['Always make it in Shopify. If you just send a bottle, the stock number becomes wrong.','The first parcel’s cash can still be with the courier. Mark the order as paid when that money comes.']},
+ {id:'return',trial:1,words:'return exchange ferot bodol size change',name:'Take back or exchange a perfume',when:'A customer sends a bottle back, for money or for another perfume.',url:'/orders',open:'Open Orders',steps:[
+  S('Check the shop’s rules here. Then ask the owner to say yes.','','',{facts:['Return rule: broken, leaking or wrong bottle','Return rule: customer changed their mind','Who says yes to refunds, free bottles and discounts']}),
+  S('Open the order and click <b>Return</b>. Type the quantity and choose the reason.'),
+  S('<b>Exchange:</b> under <b>Exchange items</b>, click <b>Products</b> and add the new bottle. Put that bottle aside.'),
+  S('Click <b>Create return</b>. Tell the customer how to send the bottle.'),
+  S('When it arrives, check the seal and the level.'),
+  S('<b>Money back, and the order still says Payment pending, Due or Overdue?</b> Stop here and follow '+to('refund','Send money back')+' first.'),
+  S('Click <b>Process return</b>. Before you confirm, look at <b>Restock</b>: tick it only if the bottle can be sold as new. Then confirm.'),
+  S('<b>Money back:</b> choose <b>Later</b>, then follow '+to('refund','Send money back')+'. Is the tag <b>refund-due</b> on the order? Then the money is already sent. '+to('refund','Start at step 5 there',5)+'.<br><br><b>Exchange:</b> tick the new item to release it. Then send it like a normal order.'),
+  closeReturn],
+  watch:['Make the return before the refund. After a refund you cannot make a return for that item.','You see Return only on orders that are already sent. Not sent yet? Change or cancel the order.','If the customer must pay more, click <b>Release hold</b> to send it. The courier collects only the difference.','The customer never sent the bottle: click the three dots, then Cancel return. If you added a new bottle for an exchange, also click Edit on the order and remove that bottle.']},
+ {id:'refund',trial:1,words:'refund money back taka ferot',name:'Send money back to a customer',when:'A refund is approved. Does the order already have the tag refund-due? The money is already sent. Start at step 5.',url:'/orders',open:'Open Orders',steps:[
+  S('Call the phone number on the order. Check the customer’s bKash, Nagad or bank number.'),
+  S('Send the owner the order number, the amount and that number. The owner sends the money and gives you the transaction ID.'),
+  S('Write the amount and the transaction ID in [A] and in the '+to('money','money sheet')+'. Send this message to the customer.','timeline','Timeline comment box',{texts:[7]}),
+  S('Look at the payment status [A] of the order.<br><br><b>Payment pending, Due or Overdue:</b> the courier has not paid you yet. Add the tag <b>refund-due</b> and stop here. When the courier’s money comes, click Mark as paid. A return is open on the order? '+to('return','Finish it',7)+'. Then go on with step 5. <b>Do not send the money a second time.</b>','order-read','An open order with the payment status marked'),
+  S('<b>Paid:</b> click <b>Refund</b>.<br><br><b>After a return, a cancelled order, or a change to a cheaper order:</b> do not type a quantity. Check the amount Shopify filled in. Is it empty or wrong? Stop and ask the owner.<br><br><b>Sent order, and no bottle comes back:</b> type the quantity and untick <b>Restock items</b>.'),
+  S('Does the delivery charge go back too? Under Refund shipping, choose Shipping and type the amount.'),
+  S('Find the amount and the transaction ID in Timeline on this order. The amount here must be the same. Write the ID in <b>Reason for refund</b>. Untick the notification if you do not want an email to go to the customer. Click <b>Refund</b>.'),
+  S('Remove the tags <b>refund-due</b> and <b>problem</b>.')],
+  watch:['For cash, bKash and bank payments, Shopify only writes the refund down. The owner must really send the money.','A refund in Shopify cannot be undone.','Another person asks for the money? Be careful. Use only the phone number on the order.','Only an advance was paid, and the order was never marked as paid? Send it back and write it down. There is nothing to refund in Shopify.']}]],
+
+['Money and sales',[
+ {id:'courier-money',words:'cod cash courier payment paid settlement taka hisab mark as paid',name:'Match the courier’s money and mark orders as paid',when:'Do this when the courier pays you, and once a week.',url:'/orders',open:'Open Orders',steps:[
+  S('Open the courier’s payment list. Check that the same amount came to the bank or bKash. The cash collected, minus the courier’s fees, should be the money you got.'),
+  S('Do steps 2 and 3 for each order on the courier’s list. Search for the order by its number and open it.','order-search','Search box on the Orders page'),
+  S('Look at the tags first. Then do one of these:<br><br><b>Tag refund-due:</b> the customer already has the money. Do not send it again. Click [A] <b>Collect payment</b>, then [B] <b>Mark as paid</b>. Then use a button below.<br><br><b>Tag advance-paid:</b> the cash plus the advance must be the order total. Then mark as paid and remove the tag.<br><br><b>No such tag, same amount:</b> mark as paid. Write the courier’s payment number in Timeline.<br><br><b>The amount is wrong:</b> do not mark as paid. Send the courier the parcel number and both amounts.','order-paid','Collect payment menu with Mark as paid',{ask:[['Tag refund-due, and a return is open on the order','return','Finish the return',7],['Tag refund-due, and no return','refund','Finish the refund',5]]}),
+  S('Write the payment and the courier’s fees in the '+to('money','money sheet')+'.'),
+  S('<b>Once a week:</b> click [A], then [B] <b>Unpaid</b>. Send the courier a list of delivered parcels that are not paid yet. WhatsApp orders can be missing there, so look at orders with the payment status Due or Overdue too.','order-unpaid','List of order views with Unpaid marked')],
+  watch:['Mark as paid only when the money has reached you, not when the parcel is delivered.','Check twice. You may not be able to undo Mark as paid. Marked the wrong order? Tell the owner.','Orders with the tag returned are not money received, even if they show Paid.','Shopify may send the customer an order confirmation email when you click Mark as paid. It is not a new order.']},
+ {id:'money',tableAt:2,words:'expense khoroch hisab sheet bill money sheet accounts',name:'Write down money in and out',when:'Every day that money comes in or goes out. Shopify does not know your courier fees, ads or bills. Only this sheet does.',steps:[
+  S('Open the money sheet.','','',{facts:['Money sheet, and folder for bills and packing videos']}),
+  S('Write one line for each payment: date, order number, in or out, amount, what for, method, transaction ID.'),
+  S('Take a photo of each bill and save it in the shop folder.'),
+  S('Once a week, compare the bKash, Nagad and bank list with the sheet and with the orders marked as paid. If something does not match, tell the owner the same day.')],
+  table:{caption:'What to write',rows:[['Money in','Courier payment, advance, bKash, Nagad or bank payment, courier compensation'],['Money out','Courier fees, return charge, refund, bottles, boxes, ads']]},
+  watch:['Never write a PIN or a password in the sheet.']},
+ {id:'sales',words:'report analytics best seller bikri',name:'See sales and best sellers',when:'Once a week.',url:'/analytics',open:'Open Analytics',steps:[
+  S('Click here and choose the dates, for example the last 7 days. Read the total sales and the number of orders.','dates','Analytics page with the date button marked'),
+  S('Search for <b>Total sales by product</b> and open it. This shows the best sellers.','reports','Reports page with the search box marked',{url:'/analytics/reports',open:'Open Reports'}),
+  S('Send the owner a short message: orders, returns, low stock, open problems, and money the courier still owes.')],
+  watch:['Sales are not cash. Shopify also counts orders that are not paid yet.']},
+ {id:'discount',words:'coupon code offer discount chhar',name:'Make or stop a discount code',when:'The owner approves an offer, or an offer ends.',url:'/discounts/new',open:'Open new discount',steps:[
+  S('Type [A] the code, [B] how much to take off, and [C] what it works on.','discount','Create discount form'),
+  S('Set the start and end date lower down, then click <b>Save</b>.'),
+  S('Try the code in the shop up to checkout. Do not place the order.'),
+  S('<b>To stop a code:</b> open Discounts, click the code and deactivate it.','','',{url:'/discounts',open:'Open Discounts'})],
+  watch:['A code without an end date works until someone stops it.','Try the code also on an order just over ৳1000. Check that the delivery charge is right.','A code does not show a sale label on the perfume. For that, '+to('price','change the price')+'.']}]],
+
+['Customers',[
+ {id:'messages',words:'message reply whatsapp messenger inbox text sms bangla uttor',name:'Answer customer messages',when:'Every day.',steps:[
+  S('Open WhatsApp, Messenger, Instagram and the shop’s email. Look in spam too. Messages from the Contact page come by email.'),
+  S('Is it about an order? Find the order first. Search by name, email or order number.','order-search','Search box on the Orders page',{url:'/orders',open:'Open Orders'}),
+  S('They want to buy? Send the product link, or '+to('chat-order','make the order yourself')+'.'),
+  S('You do not know the answer? Say when you will answer. Then ask the owner.')],
+  texts:[
+   ['The order is confirmed','ধন্যবাদ। আপনার অর্ডার [নম্বর] কনফার্ম হয়েছে। মোট [পরিমাণ] টাকা। আমরা [তারিখ] তারিখে পার্সেলটি পাঠিয়ে দেব।','Thank you. Your order [number] is confirmed. Total: [amount] taka. We will send it on [date].'],
+   ['The customer did not answer the call','আপনার অর্ডার [নম্বর] নিয়ে আমরা কল করেছিলাম। মোট [পরিমাণ] টাকা। অর্ডারটি কনফার্ম করতে অনুগ্রহ করে কল বা মেসেজ দিন।','We called you about order [number], total [amount] taka. Please call or message us to confirm.'],
+   ['The parcel is sent','আপনার অর্ডার [নম্বর] পাঠানো হয়েছে। ডেলিভারির সময় অনুগ্রহ করে [পরিমাণ] টাকা রেডি রাখবেন। পার্সেল কোথায় আছে দেখতে এই লিংকে যান: [লিংক]','Your order [number] is on the way. Please keep [amount] taka ready. Follow it here: [link]'],
+   ['You need an advance','অনুগ্রহ করে আমাদের [বিকাশ বা নগদ নম্বর] নম্বরে [পরিমাণ] টাকা সেন্ড মানি করুন। এরপর ট্রানজেকশন আইডি আমাদের পাঠিয়ে দিন।','Please use Send Money to send [amount] taka to our number [bKash or Nagad number]. Then send us the transaction ID.'],
+   ['The perfume is sold out','দুঃখিত, [পারফিউম] [সাইজ] এখন স্টকে নেই। আমরা [অন্য পারফিউম] পাঠাতে পারি, অথবা অর্ডারটি বাতিল করতে পারি। আপনি কোনটি চান?','Sorry, [perfume] [size] is sold out. We can send [other perfume], or cancel the order. Which do you want?'],
+   ['The customer has a complaint','আমরা আন্তরিকভাবে দুঃখিত। অনুগ্রহ করে আপনার অর্ডার নম্বর এবং বোতল ও বাক্সের ছবি বা ভিডিও পাঠান। আমরা [তারিখ] তারিখের মধ্যে জানাব।','We are sorry. Please send your order number and a photo or video of the bottle and box. We will answer by [date].'],
+   ['The parcel is late','দুঃখিত, আপনার পার্সেল পৌঁছাতে দেরি হচ্ছে। আমরা কুরিয়ারের সাথে যোগাযোগ করেছি। [সময়]-এর মধ্যে আপনাকে জানাব।','Sorry, your parcel is late. We have contacted the courier and will tell you more by [time].'],
+   ['The money is sent back','আমরা [নম্বর] নম্বরে [পরিমাণ] টাকা ফেরত পাঠিয়েছি। ট্রানজেকশন আইডি: [আইডি]।','We sent [amount] taka back to [number]. Transaction ID: [ID].']],
+  watch:['Change every word in [brackets] before you send.','Paid in full? Delete the sentence about keeping money ready.','Copy the bKash or Nagad number from '+to('facts','Shop facts')+'. Check every digit before you send.','Do not promise how many hours a perfume lasts. It depends on skin and weather.','Do not promise a refund or a discount before you ask.','Never ask a customer for a PIN or a code.']},
+ {id:'reviews',words:'review rating judgeme',name:'Check customer reviews',when:'Once a week. New reviews show in the shop by themselves.',url:'/apps/judgeme/dashboards',open:'Open reviews',steps:[
+  S('Click [B] <b>Reply</b> and answer, also when the review is bad. Use [A] to hide a review.','reviews','A review with its status and Reply button')],
+  watch:['Hide only test, fake or abusive reviews. Do not hide a review because it is bad.','Do not write reviews yourself, and do not ask family to.']}]],
+
+['Perfumes and stock',[
+ {id:'stock',words:'stock stok inventory new bottles received mal',name:'Add new bottles to stock',when:'New bottles arrive. Count them and put broken ones aside.',url:'/products/inventory',open:'Open Inventory',steps:[
+  S('Find the perfume and size. Click the number under <b>Available</b>.','inventory','Inventory list with the Available column marked'),
+  S('Click [A] <b>Set to</b> and change it to [B] <b>Adjust by</b>.','stock-set','Stock box with Set to and Adjust by'),
+  S('Type in [A] how many new bottles came. Leave [B] on <b>Inventory addition</b>. Click [C] and choose the reason <b>Received</b>. Then click [D] the check mark.','stock-adjust','Stock box with number, origin, reason and check mark'),
+  S('Click <b>Save</b>. Then write the bill in the '+to('money','money sheet')+'.')],
+  watch:['You need two clicks: the check mark, then Save. Without Save the change is lost.','“Set to” replaces the whole number. For new bottles always use “Adjust by”.','Stock goes down by itself when an order comes in.']},
+ {id:'stock-fix',words:'broken tester gift stock stok',name:'Take a bottle out of the stock',when:'A bottle breaks on the shelf, you open a tester, or you give one away. The shelf and Shopify do not match? '+to('count','Count the bottles')+'.',url:'/products/inventory',open:'Open Inventory',steps:[
+  S('Click the number of that perfume and size under Available. Change [A] <b>Set to</b> into [B] <b>Adjust by</b>.','stock-set','Stock box with Set to and Adjust by'),
+  S('Type in [A] how many. In [B] choose your shop, and in the box after the arrow choose <b>Inventory removal</b>. Click [C] and choose the reason: Damaged, Theft or loss, or Promotion or donation. Click [D], then <b>Save</b>.','stock-adjust','Stock box with number, origin, reason and check mark')],
+  watch:['Do not use this if you unticked Restock when you changed or cancelled an order. Shopify already took that bottle out.','Do not use this for a broken bottle that came back from a customer or the courier. It left the stock when you sent it. Only a wrong bottle that you sent by mistake must be taken out here.','A bottle broke while you were packing, and you sent another one? Use this for the broken one.']},
+ {id:'count',words:'stock count gonona inventory check stok',name:'Count the bottles and correct Shopify',when:'Once a month, and once before you start. Do not count while someone is packing.',url:'/products/inventory',open:'Open Inventory',steps:[
+  S('First finish parcels that came back, and mark sent parcels as sent. Then count all good bottles in the shop, also the packed ones. Do not count broken bottles or testers.'),
+  S('Click the number under <b>On hand</b>. Keep <b>Set to</b> and type your count. Choose the reason <b>Count</b>, click the check mark, then <b>Save</b>.','stock-hand','Inventory list with the On hand column marked')],
+  watch:['More than two bottles different? Tell the owner before you change it.','Count each perfume and each size.']},
+ {id:'low-stock',words:'low stock finish shesh reorder buy',name:'See what is running low',when:'Once a week, before a sale, and every evening in a rush.',url:'/products/inventory',open:'Open Inventory',steps:[
+  S('Click [A] the search box, then [B] <b>Available</b>. Type the low stock number.','stock-filter','Inventory filter list with Available marked',{facts:['Low stock number']}),
+  S('The first time, click <b>Save as</b> and name it <b>Low stock</b>. Next time, choose it from the list next to the search box.'),
+  S('Send the owner the list of what to buy. Check boxes, bubble wrap and stickers too.')],
+  watch:['Shopify does not send you a low stock email. You must look.']},
+ {id:'price',words:'price sale dam offer compare',name:'Change a price, or start and end a sale',when:'A price changes, or a sale starts or ends.',url:'/products',open:'Open Products',steps:[
+  S('Click the perfume.','products-list','Products list'),
+  S('Click [A] the size, then type [B] the new price.<br><br><b>For a sale:</b> click [C] <b>Compare-at</b> and type the old, higher price there. Type the sale price in [B].','price','Size, price and compare-at price'),
+  S('Do the other sizes too, then click <b>Save</b>. Look at the perfume in the shop.'),
+  S('<b>To end a sale:</b> put the old price back and empty Compare-at for every size. Then click <b>Save</b>.')],
+  watch:['A sale price has no end date. Put a reminder on your phone.','If you forget one size, its old sale label stays in the shop.']},
+ {id:'add',tableAt:5,words:'new product perfume gift set notun',name:'Add a new perfume or gift set',when:'Copy a product that is like the new one, then change the copy. For a gift set, copy a gift set.',url:'/products',open:'Open Products',steps:[
+  S('Click a product that is like the new one and has the same sizes. No product has the same sizes? Ask the owner to help.','products-list','Products list with Amber Noir marked'),
+  S('Click [A] the three dots, then [B] <b>Duplicate product</b>.','duplicate','Three dots menu with Duplicate product marked'),
+  S('Type [A] the new name. Untick the boxes in [B], so the copy does not get the old stock. Keep [C] <b>Set as draft</b>. Click [D].','dup-window','Duplicate product window'),
+  S('Change [A] the photos, [B] the name and [C] the description.','product-top','Photos, title and description of a product'),
+  S('The copy still has the old tags. Remove the ones that do not fit, for example <b>bestseller</b>, and add the right ones. They decide which pages the perfume shows on.','product-tags','Tags box on the product page'),
+  S('Click [A] a size, then set [B] its price. Do this for every size.','price','Sizes list and price box'),
+  S('Click each size again and type how many bottles you have. A size with no bottle must show 0.','stock-in-product','Available stock box'),
+  S('Change every line under <b>Product metafields</b>. The copy still has the old perfume’s details. For a gift set, empty the fragrance lines.<br>'+to('details','See what each line means'),'details','Product metafields list'),
+  S('Scroll to the search engine listing. The title and web address must have the new name.'),
+  S('Set the status to <b>Active</b> and click <b>Save</b>. Then open the product in the shop on a phone and check it.','product-status','Status at the top right of the product page')],
+  table:tags,
+  watch:['Videos are not copied. Add them again.','Write sizes the same way every time, for example 50ml.','A gift set needs the tag gift-set, and you also add it to '+to('trending','Kits')+' by hand.','Use only your own photos.']},
+ {id:'details',tableAt:1,words:'notes fragrance top middle base sillage longevity note ingredient metafield',name:'Fill in notes and fragrance details',when:'A perfume is new, or its page shows text you did not write. Open a perfume and scroll down to “Product metafields”.',url:'/products',open:'Open Products',steps:[
+  S('Click a line and fill it in. Then click <b>Save</b>.','details','Product metafields: ideal for, projection, longevity, sillage, notes and short description',{url:AMBER,open:'See Amber Noir as an example'}),
+  S('<b>A note is not in the list?</b> Look through all notes first. If it is not there, click <b>Entry</b>.','note-list','Fragrance note list with the Entry button',{url:'/content/metaobjects/entries/fragrance_note',open:'Open the list of notes'}),
+  S('Add [A] the name and [B] a photo on a white background. Click <b>Save</b>. Then choose it on the perfume.','note-form','New fragrance note form',{url:'/content/metaobjects/entries/fragrance_note/new',open:'Open the new note form'})],
+  table:{caption:'What to write',rows:[
+   ['[A] Ideal for','When to wear it. Example: Evenings'],
+   ['[B] Projection','How far the smell reaches. Example: Moderate to Strong'],
+   ['[C] Longevity','Hours only. Example: 8–10 hours. Use one line for skin and one for fabric'],
+   ['[D] Sillage','The trail it leaves. Example: Moderate–Strong'],
+   ['[E] Base, middle and top notes','Choose from the list'],
+   ['[F] Short description','One sentence, shown under the name'],
+   ['Inspired by','The original perfume’s name. Leave empty if there is none'],
+   ['How to use, Fragrance notes','Leave empty']]},
+  watch:['Do not leave Ideal for, Projection or Sillage empty on a perfume. The shop then shows a sample text that may be wrong.','To correct a note, open it and change it. Do not delete it. It would disappear from every perfume that uses it.']},
+ {id:'stop-selling',words:'hide archive draft remove delete product bondho',name:'Stop selling a perfume or a size',when:'A perfume is finished, or must be hidden for a while.',url:'/products',open:'Open Products',steps:[
+  S('<b>More bottles are coming:</b> do nothing. At 0 the shop shows Sold out.'),
+  S('<b>Hide it for a while:</b> open the perfume, change the status to <b>Draft</b> and click <b>Save</b>.','product-status','Status at the top right of the product page'),
+  S('<b>Finished for good:</b> click [A] the three dots, then [B] <b>Archive product</b>.','archive','Product menu with Archive product marked'),
+  S('<b>Only one size is finished:</b> set the stock of that size to 0.'),
+  S('Take the perfume out of '+to('trending','Trending and Kits')+'.')],
+  watch:['Do not click <b>Delete product</b>. It cannot be brought back.','Keep “Sell when out of stock” off. If it is on, the shop takes orders for bottles you do not have.']},
+ {id:'trending',words:'collection home page trending kits bestseller',name:'Choose the Trending and Kits products',when:'You choose these two lists by hand. All the other lists fill themselves from tags.',url:'/collections',open:'Open Collections',steps:[
+  S('Click <b>Trending</b> or <b>Kits</b>.','collection-list','Collections list with Trending marked',{links:[['Trending','/collections/495996174522'],['Kits','/collections/495996240058']]}),
+  S('Click this button and choose the products.','collection-add','Button for choosing products in a collection'),
+  S('Under Collection items, click [A] and choose [B] <b>Manually</b>. Drag the four most important ones to the front.','sort','Sort menu with Manually marked'),
+  S('Click <b>Save</b>. Look at the home page.')],
+  table:tags,
+  watch:['The home page shows only the first 4 products of each tab.','A sold-out perfume stays there with a Sold out label. Move it back.','Bestsellers is not counted from sales. It shows perfumes with the tag bestseller.']}]],
+
+['Not a normal day',[
+ {id:'not-working',words:'problem down login password error site off kaj kore na',name:'The shop does not open, or you cannot log in',steps:[
+  S('Try with phone data and in a private window. Maybe it is only your internet.'),
+  S('Open <a href="https://www.shopifystatus.com" target="_blank" rel="noopener">shopifystatus.com</a>. See if Shopify has a problem.'),
+  S('<b>Shopify has a problem:</b> wait. Take orders on WhatsApp and write them down. Enter them later.'),
+  S('<b>Shopify is fine:</b> send the owner a screenshot, the page link, the time, and what you changed last.'),
+  S('<b>You changed something in the editor just now:</b> go back to that tab. Not saved yet? Click Undo, or close the tab without saving. Already saved? Click Undo until the old version is back, then click <b>Save</b>. Undo does not work? Change nothing more and tell the owner.'),
+  S('<b>Cannot log in:</b> use the forgot password link. Look in spam. Then call the owner.')],
+  watch:['Do not click around to repair the shop.','An email says the shop will be closed? Do not click its link. Open Shopify yourself and look.','If Shopify shows a warning about a bill, tell the owner at once.']},
+ {id:'away',words:'sick ill leave chuti owner not answer',name:'You are ill or away, or the owner does not answer',steps:[
+  S('Tell the owner and the backup person before the morning work.'),
+  S('Send a short list: packed parcels, parcels to hand over today, customers to call, open problems.'),
+  S('The helper does only four things: call new orders, pack, hand over parcels, answer messages.'),
+  S('Nobody can pack for more than one day? '+to('topbar','Change the top bar message')+' to the new sending date.'),
+  S('<b>The owner does not answer:</b> you may say sorry, collect photos, stop a parcel, hide a product, or cancel an unpaid order. You may not send money, give a discount or change a policy.'),
+  S('Tell the customer when you will answer. Write it in Timeline.')],
+  watch:['Do not give your login to the helper. The backup person needs their own.','Ask the owner once if this list of what you may do alone is right.']},
+ {id:'holiday',words:'eid pohela boishakh holiday rush busy',name:'Get ready for Eid or another holiday rush',when:'Start two weeks before.',url:'/orders',open:'Open Orders',steps:[
+  S('<b>Two weeks before:</b> ask the courier for the last pick-up day and the first day back. Count the bottles and boxes. Send the owner the list of what to buy.'),
+  S('<b>One week before:</b> write the last order date '+to('topbar','in the top bar')+' and in your messages.'),
+  S('<b>Every rush day:</b> call new customers first. Then pack the parcels for the next pick-up.'),
+  S('<b>Every evening:</b> look at '+to('low-stock','what is running low')+'. A size with no bottle must show 0.'),
+  S('<b>After the last pick-up:</b> tell every waiting customer the new date.'),
+  S('<b>After the holiday:</b> change the top bar back. End sale prices and codes.')],
+  watch:['More orders than you can pack? Tell the owner the same day.','Mark as sent only the parcels the courier has really taken.']}]],
+
+['Shop pages, rarely needed',[
+ {id:'hero',words:'banner photo picture slider category chhobi fragrance family',name:'Change the home page photos',when:'A new campaign, an old photo, or a product in a photo is not sold any more.',url:ed(HOME+'oudeon_hero','slide_midnight_kiss'),open:'Open the big photo',steps:[
+  S('Open the photo you want to change.','','',{links:[['Big photo at the top',ed(HOME+'oudeon_hero','slide_midnight_kiss')],['Man',ed(HOME+'oudeon_shop_by_category','tile_man')],['Unisex',ed(HOME+'oudeon_shop_by_category','tile_unisex')],['Woman',ed(HOME+'oudeon_shop_by_category','tile_woman')],['Featured Product banner',ed(HOME+'oudeon_featured_banner')],['Fragrance Family',ed(HOME+'oudeon_fragrance_family')],['Last banner',ed(HOME+'oudeon_cta_banner')]]}),
+  S('<b>Big photo:</b> click [A] to change the computer photo. Click [B] to add a phone photo. Scroll down in the same panel to change the words and the button.','hero','Slide settings with the two photo boxes'),
+  S('<b>Man, Unisex, Woman:</b> click [A] to change the photo. Change its name in [B].','category','Category tile settings with photo and label',{url:ed(HOME+'oudeon_shop_by_category','tile_man'),open:'Open Man'}),
+  S('Click the phone icon to see how it looks on a phone.','phone-view','The phone icon in the top bar'),
+  save],
+  table:{caption:'Photo sizes, width × height',rows:[['Big photo','2880 × 1640. For phones 1170 × 1920'],['Man, Unisex, Woman','900 × 1200'],['Fragrance Family','660 × 440'],['Wide banners','2720 × 1240, and a tall one for phones']]},
+  watch:['There is only one big photo. If you hide or delete it, the top of the home page is empty.','The last banner is also on the product page. Change it there too.','Ask the owner first if theme work is going on. Your change can be lost.']},
+ {id:'video',words:'video review hide section customer sample',name:'Replace or hide the sample customer videos',when:'Now, and when you get a new customer video.',url:ed(HOME+'oudeon_video_reviews'),open:'Open the video section',steps:[
+  S('<b>No real videos yet:</b> in the list on the left, move the mouse over the video part. Click the <b>eye</b> to hide it. Then click <b>Save</b>. Click the eye again to show it.<br><br>Do not click the bin next to it.','hide','List of page parts with the eye icon marked'),
+  S('<b>You have a video:</b> open the card you want to replace.','','',{links:['VrEAzb','EjMPUX','egEgig','f3j9qq','bn37RK','LRbNVJ','Hgfzxq'].map((b,i)=>['Video '+(i+1),ed(HOME+'oudeon_video_reviews','review_'+b)])}),
+  S('Change [A] the video (tall, like a phone video), [B] its cover photo and [C] the customer’s photo.','video','Review settings with video, poster image and avatar'),
+  S('Scroll down. Change the <b>Name</b> and the <b>Role</b>. The Role now says it is a placeholder. Turn on <b>Verified customer</b> only for a real buyer.'),
+  S('No video for this card? Empty its Video box. The card will not show in the shop.'),
+  save],
+  watch:['Ask the customer for permission before you use their video or photo.','The eye works for any part of the home page.']},
+ {id:'topbar',words:'announcement top bar message notice',name:'Change the message in the top bar',when:'A new offer, a holiday, or a delivery message.',url:ed(TOPBAR,'announcement_mxxhta'),open:'Open the top bar message',steps:[
+  S('Type the new message.','announcement','Announcement text box'),save],
+  watch:['This changes only the words. '+to('delivery','Change the delivery charge here')+'.','Change it back when the offer ends.']},
+ {id:'social',words:'facebook instagram youtube tiktok whatsapp number link',name:'Change social media links or the WhatsApp number',when:'Now, because some links are empty, and when a page or number changes.',url:ed(HOME+'oudeon_follow_us'),open:'Open Follow us',steps:[
+  S('Open the one you want to change.','','',{links:['YouTube','Instagram','Facebook','Messenger','TikTok','WhatsApp'].map(n=>[n,ed(HOME+'oudeon_follow_us','social_'+n.toLowerCase())])}),
+  S('Paste your page’s address in the <b>Link</b> box on the left. For WhatsApp write https://wa.me/880 and the rest of the number, without the first 0.'),
+  S('No page on one of them? Hide it with the <b>eye</b>.','hide','List of page parts with the eye icon marked'),
+  save,
+  S('Do the same on the product page. It has its own copy.','','',{links:[['Product page',PRODUCT_PAGE]]}),
+  S('<b>New WhatsApp number?</b> Also change it in the Bangla help line under the buy buttons on the product page, and in the Header. Look for the old number in the Contact page, FAQ and policies.','','',{links:[['Header',ed('sections--24155179942074__header_section')],['Pages','/pages'],['Policies','/settings/legal']]}),
+  S('Tap every link on a phone.')],
+  watch:['An empty link still shows its picture, but nothing happens when a customer taps it.']},
+ {id:'policies',words:'return policy shipping policy faq contact story page text',name:'Edit the policies, FAQ, Contact or Our Story',when:'The owner changes a rule, or the text on a page is old. Get the final text from the owner.',url:'/settings/legal',open:'Open Policies',steps:[
+  S('Click [A] the return policy or [B] the shipping policy. Change the text, then save.','policies','Written policies list'),
+  S('<b>FAQ, Contact or Our Story:</b> click the page, change the text and click <b>Save</b>.','pages','Pages list with FAQ, Contact and Our Story',{url:'/pages',open:'Open Pages'}),
+  S('Check that the policy, the FAQ and the Contact page say the same thing.'),
+  S('Open any perfume on a phone. Open the Return Policy row and read it.')],
+  watch:['The return policy also shows on every perfume page. A mistake there shows everywhere.','Do not leave the return policy empty. The shop then shows an old spare text.']},
+ {id:'delivery',words:'shipping charge delivery fee 70 130 free 1000',name:'Change delivery charges',when:'The owner changes ৳70, ৳130 or the free delivery amount.',url:'/markets/64239534266#shipping',open:'Open delivery charges',steps:[
+  S('Click the three dots for [A] inside Dhaka or [B] outside Dhaka, and edit the charge.<br><br><b>Is the free delivery amount changing?</b> Change it in both.','delivery','Two shipping options with their menus'),
+  S(to('topbar','Change the top bar message')+'.'),
+  S('Open the product page in the editor. Click <b>Shipping pill</b> and change “Free shipping over ৳1000”.','','',{links:[['Product page',PRODUCT_PAGE]]}),
+  S(to('policies','Change the shipping policy and the FAQ page')+'.'),
+  S('Tell the owner, so the Shop facts in this guide are changed too.'),
+  S('Open a perfume on a phone. Add it to the cart and check the charge at checkout. Do not place the order.')],
+  table:{caption:'Charges now',rows:[['Inside Dhaka City','৳70, 1–2 business days'],['Outside Dhaka','৳130, 3–5 business days'],['Orders from ৳1000','Free everywhere']]},
+  watch:['The words on the site do not change by themselves. If you forget one, customers see two different prices.']},
+ {id:'menu',words:'menu navigation footer link',name:'Change a menu',when:'Ask the owner first.',url:'/content/menus',open:'Open Menus',steps:[
+  S('Click the menu. <b>Main menu</b> is at the top of the site. Home, Companies, Others and Legal are at the bottom.','menus','Menus list with Main menu marked',{links:[['Main menu','/content/menus/270921203898'],['Home','/content/menus/274286444730'],['Companies','/content/menus/274286477498'],['Others','/content/menus/274286608570'],['Legal','/content/menus/274286641338']]}),
+  S('Click <b>Add menu item</b>, or drag the dots to change the order. Then click <b>Save</b>.','menu-items','Menu items with Add menu item marked')],
+  watch:['Never delete a whole menu. Its column disappears from the bottom of the site.']}]]
+];
+
+const letters=t=>t.replace(/\[([A-F])\]/g,'<span class="letter">$1</span>');
+const link=(url,text,cls)=>`<a class="${cls}" href="${A+url}" target="_blank" rel="noopener">${text}</a>`;
+const img=(pic,alt)=>`<img src="img/${pic}.webp" alt="${alt}" width="${SIZE[pic][0]}" height="${SIZE[pic][1]}" loading="lazy">`;
+const chips=list=>`<div class="links">${list.map(([n,u])=>link(u,n,'btn small')).join('')}</div>`;
+const row=(id,text)=>`<a class="row" href="#${id}"><span>${text}</span></a>`;
+const table=t=>`<div class="table"><table><caption>${t.caption}</caption>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${letters(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+const msgs=list=>list.map(([when,bn,en])=>`<div class="msg"><h3>${when}</h3>${[[bn,'bn'],[en,'en']].map(([x,l])=>`<div><p lang="${l}">${x}</p><button type="button" class="copy">Copy</button></div>`).join('')}</div>`).join('');
+const factbox=list=>`<dl class="facts">${list.map(([k,v])=>`<div><dt>${k}</dt><dd${v?'':' class="blank"'}>${v||'Not filled in yet. Ask the owner.'}</dd></div>`).join('')}</dl>`;
+
+const jobs={facts:{id:'facts',name:'Shop facts: charges, phone numbers and return rules',words:'delivery charge payment phone number return policy rule days bkash tag'},...Object.fromEntries(groups.flatMap(([,ts])=>ts).map(t=>[t.id,t]))};
+const readyTexts=jobs.messages.texts;
+const factRows=keys=>keys.map(k=>facts.find(f=>f[0]===k));
+
+const step=(s,i,t,ticked)=>{
+  const more=(s.ask?`<ul class="ask">${s.ask.map(([text,id,label,at])=>`<li><span>${text}</span><a class="btn small" href="#${id}"${at?` data-step="${at}"`:''}>${label}</a></li>`).join('')}</ul>`:'')+(s.facts?factbox(factRows(s.facts)):'')+(s.texts?msgs(s.texts.map(n=>readyTexts[n]))+'<p class="note">Change every word in [brackets] before you send.</p>':'')+(t.tableAt===i+1?table(t.table):'');
+  return `<li><div class="say"><p>${letters(s.say)}</p>${s.links?chips(s.links):''}${s.url?link(s.url,s.open,''):''}</div>${
+  s.pic?`<button type="button" class="shot" >${img(s.pic,s.alt)}</button>`:''}${more?`<div class="more">${more}</div>`:''}<label class="done"><input type="checkbox" id="${t.id}-step-${i+1}" value="${i}"${ticked.includes(i)?' checked':''}>Done</label></li>`};
+const content=(t,ticked,next)=>t.id==='facts'?factbox(facts)+'<p class="note">Never write a PIN or a password here.</p>':`${
+  t.when?`<p class="when">${t.when}</p>`:''}${t.trial?'<p class="first-time"><strong>The first time, do this together with the owner.</strong> Check the stock and the payment status at the end.</p>':''}${
+  next?`<div class="again"><p>You stopped before step ${next}. Is it the same customer or the same work?</p><button type="button" class="goon">Yes, go on with step ${next}</button><button type="button" class="clear">No, start from step 1</button></div>`:''}${t.tip?`<p><strong>${t.tip}</strong></p>`:''}<ol class="steps">${t.steps.map((s,i)=>step(s,i,t,ticked)).join('')}</ol>${
+  t.table&&!t.tableAt?table(t.table):''}${t.texts?msgs(t.texts):''}${t.more?chips(t.more):''}${
+  t.watch?`<div class="watch"><h3>Watch out</h3><ul>${t.watch.map(w=>`<li>${w}</li>`).join('')}</ul></div>`:''}`;
+
+const $=id=>document.getElementById(id);
+$('groups').innerHTML=[...groups,['Shop facts',[jobs.facts]]].map(([g,ts])=>`<details class="plain"><summary><span>${g}</span><small>${ts.length>1?ts.length+' jobs':''}</small></summary><ul class="rows">${ts.map(t=>`<li>${row(t.id,t.name)}</li>`).join('')}</ul></details>`).join('');
+$('warnpics').innerHTML=img('remove','The red Remove section button')+img('undo','The Undo arrow in the top bar');
+
+// Ticks: each list is saved with the day, week or month it belongs to, so it starts empty in the next one.
+const two=n=>String(n).padStart(2,'0'),ymd=d=>`${d.getFullYear()}-${two(d.getMonth()+1)}-${two(d.getDate())}`;
+const period={daily:()=>ymd(new Date()),steps:()=>ymd(new Date()),weekly:()=>{const d=new Date();d.setDate(d.getDate()-d.getDay());return ymd(d)},monthly:()=>ymd(new Date()).slice(0,7),first:()=>'once'};
+const memory={};  // used when the browser does not allow saving
+const read=k=>{let s=memory[k];try{s=JSON.parse(localStorage.getItem('oudeon-'+k))||s}catch{}s=s||{};return k==='first'?s:s.for===period[k]()?s.done:{}};
+const write=(k,done)=>{memory[k]=k==='first'?done:{for:period[k](),done};try{localStorage.setItem('oudeon-'+k,JSON.stringify(memory[k]))}catch{}};
+const draw=ul=>{const k=ul.dataset.list,done=read(k);
+  ul.innerHTML=lists[k].map(([key,text,id])=>`<li><label><input type="checkbox" id="${k}-${key}" value="${key}" aria-label="Finished: ${text}"${done[key]?' checked':''}></label>${id?row(id,text):`<span class="text">${text}</span>`}</li>`).join('')};
+const uls=[...document.querySelectorAll('[data-list]')];
+uls.forEach(ul=>{draw(ul);ul.addEventListener('change',e=>{const d=read(ul.dataset.list);d[e.target.value]=e.target.checked;write(ul.dataset.list,d)})});
+
+const plain=h=>h.replace(/<[^>]+>/g,' ');
+const all=Object.values(jobs).map(t=>[t,(t.words+' '+t.name).toLowerCase(),plain(t.words+' '+t.name+content(t,[])).toLowerCase()]);
+const search=()=>{const q=$('find').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const has=t=>q.every(w=>t.includes(w));let hit=q.length?all.filter(a=>has(a[1])):[];if(q.length&&!hit.length)hit=all.filter(a=>has(a[2]));
+  $('results').innerHTML=hit.map(([t])=>`<li>${row(t.id,t.name)}</li>`).join('');
+  $('results').hidden=$('full').hidden=!hit.length;$('lists').hidden=hit.length>0;$('none').hidden=!q.length||hit.length>0};
+$('find').addEventListener('input',search);
+$('find').addEventListener('focus',()=>{if(matchMedia('(pointer:coarse)').matches)$('find').parentNode.scrollIntoView()});  // room for the phone keyboard
+$('full').addEventListener('click',()=>{$('find').value='';search()});
+
+// Open jobs lie on top of each other, oldest first. Each one is {id, from: the step the reader came from,
+// at: the step to start at, here: the step they returned to, next: the step they stopped before, y: scroll}.
+// The page's own Back button and the browser's Back both go one job back, to the same step.
+let open=[],late=0,last=0,view;
+const box=$('job'),inner=$('jobbody'),same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const rows=()=>[...document.querySelectorAll('main .row')],folds=()=>[...document.querySelectorAll('main details')];
+const keep=()=>{view={q:$('find').value,folds:folds().map(d=>d.open),row:rows().findIndex(a=>a.closest('.here'))};try{history.replaceState({open,view},'')}catch{}};
+const place=()=>{if(open.length&&box.open)open.at(-1).y=inner.scrollTop};
+const mark=(li,text)=>{li.classList.add('here');li.tabIndex=-1;li.querySelector('.say').insertAdjacentHTML('afterbegin',`<p class="mark">${text}</p>`);li.focus({preventScroll:true})};
+const hints=()=>inner.querySelectorAll('.shot').forEach(b=>{const i=b.firstElementChild;b.classList.toggle('small',i.clientWidth<i.getAttribute('width')*.9)});
+const render=next=>{
+  const left=open[next.length];open=next;const now=open.at(-1);
+  if(!now){if(box.open)box.close();return}
+  const t=jobs[now.id],before=open.at(-2);
+  if(left?.from)now.here=left.from;
+  $('jobname').textContent=t.name;
+  $('back').firstElementChild.textContent=before?`‹ Back to ${now.from?`step ${now.from}: `:''}${jobs[before.id].name}`:'‹ Back to the list';
+  $('home').hidden=!before;
+  inner.innerHTML=content(t,read('steps')[t.id]||[],now.next)+`<div class="end"><button type="button" class="main goback">${$('back').textContent}</button>${t.steps?`<button type="button" class="clear">Do this job again from step ${now.at||1}</button>`:''}</div>`;
+  $('jobfoot').innerHTML=t.url?link(t.url,t.open,'btn')+'<span>Opens Shopify in a new tab</span>':'';$('jobfoot').hidden=!t.url;
+  if(!box.open)box.showModal();
+  hints();$('jobname').focus({preventScroll:true});
+  const lis=inner.querySelectorAll('.steps>li');
+  if(now.here)mark(lis[now.here-1],'You were here');else if(now.at)mark(lis[now.at-1],'Start here');
+  if(now.y!=null)inner.scrollTop=now.y;else if(now.at)lis[now.at-1].scrollIntoView();else inner.scrollTop=0};
+const clear=id=>{const d=read('steps');delete d[id];write('steps',d)};
+const visit=(id,from,at)=>{if(Date.now()-last<350)return;
+  // Ticks of a finished job, or of a job entered in the middle, belong to an earlier order.
+  let next=Math.max(-1,...read('steps')[id]||[])+2;
+  if(at||next>jobs[id].steps?.length){clear(id);next=1}
+  place();keep();render([...open,{id,from,at,next:next>1?next:0}]);location.hash=id;keep()};
+const back=(n=1)=>{if(late||Date.now()-last<350)return;last=Date.now();const want=open.length-n;history.go(-n);
+  // Some viewers do not pass Back on to the page: then go back without it.
+  late=setTimeout(()=>{late=0;if(open.length>want){render(open.slice(0,want));try{history.replaceState({open,view},'','#'+(open.at(-1)?.id||''))}catch{}}},400)};
+addEventListener('hashchange',()=>{clearTimeout(late);late=0;const id=location.hash.slice(1),next=history.state?.open||(Object.hasOwn(jobs,id)?[...open,{id}]:[]);
+  if(!same(next,open)){render(next);keep()}});
+box.addEventListener('cancel',e=>{e.preventDefault();back()});
+// Esc can also close the box without asking: show it again and go one job back.
+box.addEventListener('close',()=>{if(!open.length)return;const y=open.at(-1).y||0;box.showModal();inner.scrollTop=y;back()});
+$('back').addEventListener('click',()=>back());
+$('home').addEventListener('click',()=>back(open.length));
+let rest;inner.addEventListener('scroll',()=>{clearTimeout(rest);rest=setTimeout(()=>{place();keep()},150)});
+addEventListener('resize',hints);
+
+const boxes=()=>[...inner.querySelectorAll('.done input')];
+inner.addEventListener('change',e=>{if(!e.target.closest('.done'))return;const d=read('steps');
+  d[open.at(-1).id]=boxes().filter(i=>i.checked).map(i=>+i.value);write('steps',d)});
+document.addEventListener('click',async e=>{
+  const a=e.target.closest('a[href^="#"]');
+  if(a){e.preventDefault();const li=a.closest('.steps>li');
+    if(!open.length){document.querySelectorAll('main .here').forEach(x=>x.classList.remove('here'));a.closest('li').classList.add('here')}
+    visit(a.hash.slice(1),li?[...li.parentNode.children].indexOf(li)+1:0,+a.dataset.step||0);return}
+  if(e.target.closest('.goback'))return back();
+  const now=open.at(-1);
+  if(e.target.closest('.clear')){clear(now.id);render([...open.slice(0,-1),{id:now.id,from:now.from,at:now.at}]);keep();return}
+  if(e.target.closest('.goon')){const li=inner.querySelectorAll('.steps>li')[now.next-1];mark(li,'Go on here');li.scrollIntoView();return}
+  const pic=e.target.closest('.shot');if(pic){if(pic.matches('.small')||pic.parentNode.matches('.big'))pic.parentNode.classList.toggle('big');return}
+  const b=e.target.closest('.copy');if(!b)return;
+  const p=b.previousElementSibling;
+  try{await navigator.clipboard.writeText(p.textContent);b.textContent='Copied'}
+  catch{getSelection().selectAllChildren(p);b.textContent='Selected'}
+  setTimeout(()=>{b.textContent='Copy'},2000)});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){place();keep();return}
+  uls.forEach(ul=>{const d=read(ul.dataset.list);ul.querySelectorAll('input').forEach(i=>{i.checked=!!d[i.value]})});
+  if(open.length){const d=read('steps')[open.at(-1).id]||[];boxes().forEach(i=>{i.checked=d.includes(+i.value)})}});
+
+// First load: a reload keeps the open jobs, the search and the marked line. A link to one job puts the list under it,
+// so Back works there too (setting location.hash here would replace the entry, so pushState).
+const first=location.hash.slice(1);view=history.state?.view;
+if(view){$('find').value=view.q;search();folds().forEach((d,i)=>{d.open=view.folds[i]});rows()[view.row]?.closest('li').classList.add('here')}
+if(history.state?.open?.length)render(history.state.open);
+else if(Object.hasOwn(jobs,first)){render([{id:first}]);try{history.replaceState({open:[]},'','#');history.pushState({open},'','#'+first)}catch{}}
+
+}
+</script>
+</body>
+</html>
