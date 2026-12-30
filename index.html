@@ -174,11 +174,11 @@ button.shot{border:0;padding:0;background:none;cursor:zoom-in}
 
 <script>
 {
-const SIZE={"products-list": [700, 260], "duplicate": [452, 240], "product-top": [790, 430], "product-tags": [370, 240], "product-status": [370, 190], "price": [800, 420], "stock-in-product": [500, 170], "details": [775, 580], "note-list": [612, 220], "note-form": [790, 180], "inventory": [1060, 330], "collection-list": [670, 250], "collection-add": [540, 180], "orders": [950, 110], "order-customer": [320, 330], "order-fulfil": [790, 180], "order-paid": [510, 240], "order-cancel": [472, 240], "announcement": [620, 360], "hero": [620, 480], "category": [620, 480], "video": [620, 660], "follow": [620, 240], "save": [322, 56], "phone-view": [322, 56], "undo": [322, 56], "hide": [302, 120], "remove": [302, 100], "menus": [630, 270], "menu-items": [810, 250], "pages": [780, 212], "policies": [810, 410], "delivery": [440, 340], "phone-required": [810, 275], "discount": [800, 540], "reviews": [840, 210], "order-views": [880, 210], "order-unpaid": [880, 210], "order-search": [880, 160], "order-read": [790, 515], "order-tags": [320, 90], "timeline": [790, 195], "address-menu": [320, 155], "contact-menu": [320, 170], "edit-fee": [620, 217], "cancel-window": [620, 417], "draft-product": [500, 115], "draft-pick": [620, 506], "draft-customer": [320, 150], "draft-fee": [620, 268], "draft-later": [790, 325], "draft-paid": [790, 265], "stock-set": [610, 230], "stock-adjust": [620, 160], "stock-hand": [590, 234], "stock-filter": [570, 385], "order-waive": [510, 240], "archive": [422, 370], "dup-window": [620, 491], "sort": [470, 360], "dates": [870, 170], "reports": [870, 250], "edit-items": [790, 145], "edit-ship": [380, 120], "edit-update": [320, 115], "fulfil-box": [785, 250], "return-form": [785, 540], "return-start": [785, 230], "return-restock": [785, 180], "waive-window": [616, 284]};
+const SIZE={"products-list": [700, 140], "duplicate": [452, 240], "product-top": [790, 430], "product-tags": [370, 240], "product-status": [370, 190], "price": [800, 420], "stock-in-product": [500, 170], "details": [775, 580], "note-list": [612, 220], "note-form": [790, 180], "inventory": [1060, 330], "collection-list": [670, 235], "collection-add": [540, 180], "orders": [950, 110], "order-customer": [320, 330], "order-fulfil": [790, 180], "order-paid": [510, 240], "order-cancel": [472, 240], "announcement": [620, 360], "hero": [620, 480], "category": [620, 480], "video": [620, 660], "follow": [620, 240], "save": [322, 56], "phone-view": [322, 56], "undo": [322, 56], "hide": [302, 120], "remove": [302, 100], "menus": [630, 270], "menu-items": [810, 250], "pages": [780, 212], "policies": [810, 410], "delivery": [440, 340], "phone-required": [810, 275], "discount": [800, 540], "reviews": [840, 210], "order-views": [880, 210], "order-unpaid": [880, 210], "order-search": [880, 160], "order-read": [790, 515], "order-tags": [320, 90], "timeline": [790, 195], "address-menu": [320, 155], "contact-menu": [320, 170], "edit-fee": [620, 217], "cancel-window": [620, 417], "draft-product": [500, 115], "draft-pick": [620, 506], "draft-customer": [320, 150], "draft-fee": [620, 268], "draft-later": [790, 325], "draft-paid": [790, 265], "stock-set": [610, 230], "stock-adjust": [620, 160], "stock-hand": [590, 234], "stock-filter": [570, 385], "order-waive": [510, 240], "archive": [422, 370], "dup-window": [620, 491], "sort": [470, 360], "dates": [870, 170], "reports": [870, 250], "edit-items": [790, 145], "edit-ship": [380, 120], "edit-update": [320, 115], "fulfil-box": [785, 250], "return-form": [785, 540], "return-start": [785, 230], "return-restock": [785, 180], "waive-window": [616, 284]};
 const A='https://admin.shopify.com/store/n7idee-ng';
 const HOME='template--24155185807546__';
 const ed=(section,block)=>`/themes/current/editor?section=${section}`+(block?`&block=${section}__${block}`:'');
-const AMBER='/products/10411772903610';
+const EXAMPLE='/products/10590680154298';
 const TOPBAR='sections--24155179942074__header_announcements_WbCTVz';
 const PRODUCT_PAGE='/themes/current/editor?template=product';
 const to=(id,text,step)=>`<a href="#${id}"${step?` data-step="${step}"`:''}>${text}</a>`;
@@ -250,8 +250,8 @@ first:[
 const tags={caption:'Which tag puts a perfume where',rows:[
   ['men','Men'],['women','Women'],['unisex','Unisex, Men and Women'],
   ['bestseller','Bestsellers, and the Bestsellers tab on the home page'],
-  ['eau-de-parfum','Eau de Parfum'],['attar','Attars'],['gift-set','Gifts & Discovery Sets'],
-  ['oud','The Oud Collection, and the Woody family'],['citrus','Fresh & Citrus'],['floral','Floral'],
+  ['gift-set','Gifts & Discovery Sets'],
+  ['oud','Woody'],['citrus','Fresh & Citrus'],['floral','Floral'],
   ['amber','Amber & Oriental'],['gourmand','Gourmand'],['musk','Aquatic & Musk']]};
 
 const groups=[
@@ -475,8 +475,8 @@ const groups=[
   S('Do the other sizes too, then click <b>Save</b>. Look at the perfume in the shop.'),
   S('<b>To end a sale:</b> put the old price back and empty Compare-at for every size. Then click <b>Save</b>.')],
   watch:['A sale price has no end date. Put a reminder on your phone.','If you forget one size, its old sale label stays in the shop.']},
- {id:'add',tableAt:5,words:'new product perfume gift set notun',name:'Add a new perfume or gift set',when:'Copy a product that is like the new one, then change the copy. For a gift set, copy a gift set.',url:'/products',open:'Open Products',steps:[
-  S('Click a product that is like the new one and has the same sizes. No product has the same sizes? Ask the owner to help.','products-list','Products list with Amber Noir marked'),
+ {id:'add',tableAt:5,words:'new product perfume gift set notun',name:'Add a new perfume or gift set',when:'Copy a product that is like the new one, then change the copy. A gift set is made the same way.',url:'/products',open:'Open Products',steps:[
+  S('Click a product that is like the new one and has the same sizes. No product has the same sizes? Ask the owner to help.','products-list','Products list with Midnight Oud marked'),
   S('Click [A] the three dots, then [B] <b>Duplicate product</b>.','duplicate','Three dots menu with Duplicate product marked'),
   S('Type [A] the new name. Untick the boxes in [B], so the copy does not get the old stock. Keep [C] <b>Set as draft</b>. Click [D].','dup-window','Duplicate product window'),
   S('Change [A] the photos, [B] the name and [C] the description.','product-top','Photos, title and description of a product'),
@@ -489,7 +489,7 @@ const groups=[
   table:tags,
   watch:['Videos are not copied. Add them again.','Write sizes the same way every time, for example 50ml.','A gift set needs the tag gift-set, and you also add it to '+to('trending','Kits')+' by hand.','Use only your own photos.']},
  {id:'details',tableAt:1,words:'notes fragrance top middle base sillage longevity note ingredient metafield',name:'Fill in notes and fragrance details',when:'A perfume is new, or its page shows text you did not write. Open a perfume and scroll down to “Product metafields”.',url:'/products',open:'Open Products',steps:[
-  S('Click a line and fill it in. Then click <b>Save</b>.','details','Product metafields: ideal for, projection, longevity, sillage, notes and short description',{url:AMBER,open:'See Amber Noir as an example'}),
+  S('Click a line and fill it in. Then click <b>Save</b>.','details','Product metafields: ideal for, projection, longevity, sillage, notes and short description',{url:EXAMPLE,open:'See Midnight Oud as an example'}),
   S('<b>A note is not in the list?</b> Look through all notes first. If it is not there, click <b>Entry</b>.','note-list','Fragrance note list with the Entry button',{url:'/content/metaobjects/entries/fragrance_note',open:'Open the list of notes'}),
   S('Add [A] the name and [B] a photo on a white background. Click <b>Save</b>. Then choose it on the perfume.','note-form','New fragrance note form',{url:'/content/metaobjects/entries/fragrance_note/new',open:'Open the new note form'})],
   table:{caption:'What to write',rows:[
@@ -500,7 +500,8 @@ const groups=[
    ['[E] Base, middle and top notes','Choose from the list'],
    ['[F] Short description','One sentence, shown under the name'],
    ['Inspired by','The original perfume’s name. Leave empty if there is none'],
-   ['How to use, Fragrance notes','Leave empty']]},
+   ['How to use','Your own text for this perfume. Leave it empty to show the shop’s standard text'],
+   ['Fragrance notes','The shop does not show this line. It can stay empty']]},
   watch:['Do not leave Ideal for, Projection or Sillage empty on a perfume. The shop then shows a sample text that may be wrong.','To correct a note, open it and change it. Do not delete it. It would disappear from every perfume that uses it.']},
  {id:'stop-selling',words:'hide archive draft remove delete product bondho',name:'Stop selling a perfume or a size',when:'A perfume is finished, or must be hidden for a while.',url:'/products',open:'Open Products',steps:[
   S('<b>More bottles are coming:</b> do nothing. At 0 the shop shows Sold out.'),
